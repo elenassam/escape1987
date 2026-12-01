@@ -288,7 +288,7 @@ function act3() {
   v.innerHTML = `<h1 class="pg">활동 3 · 증거로 기사 바로잡기</h1><p class="lead">기사에는 경찰 쪽 이야기만 있어요. 게임에서 모은 단서로 기사를 바로잡아요.</p>
   <div class="how"><h3>이렇게 해요 · 게임 마지막에 쓴 단서 수첩을 옆에 펴 두세요</h3><ol>
   <li><b>기사 문장</b>(분홍 상자)은 경찰의 설명이나, 설명이 빠진 문장이에요.</li>
-  <li><b>STEP A</b> · 이 문장이 틀렸거나 부족하다는 것을 보여 주는 <b>단서 카드</b>를 고르세요. 카드 번호(1-3, 3-4 …)는 게임 문항 번호예요.</li>
+  <li><b>STEP A</b> · 문장마다 <b>어떤 단서가 필요한지 질문</b>이 있어요. 질문을 읽고 그 내용이 적힌 <b>단서 카드</b>를 하나 고르세요. 카드마다 정답인 문장은 하나뿐이고, 정답이 아닌 카드도 섞여 있어요. 카드 번호(1-3, 3-4 …)는 게임 문항 번호예요.</li>
   <li><b>STEP B</b> · 그 단서를 영어 증거 문장으로 바꿔요. 빈칸에 들어갈 단어를 문장 바로 아래 단어 버튼에서 고르거나 직접 쓰세요.</li>
   <li>마지막으로 <b>사망 원인을 밝히는 데 꼭 필요한데 기사에 실리지 않은 것</b>을 모두 고른 뒤 제출하세요. 바로 채점돼요.</li></ol>
   <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">예) 기사: “The student died at a hospital.” → 단서: 접수대장(1-1) → 증거 문장: He died at a <u>police office</u>.</p></div>
@@ -298,10 +298,10 @@ function act3() {
   const draw = (graded) => {
     $('#fx').innerHTML = D.fix.map((f, i) => { const pk = st.picks[i], wd = st.words[i] || ''; const okA = f.card.includes(pk), okB = f.ans.includes(wd.trim().toLowerCase()); const cls = graded ? (okA && okB ? 'ok' : 'no') : '';
       return `<div class="fix ${cls}"><div class="claim"><small>기사 문장 ${i + 1}</small>${esc(f.claim)}</div>
-      <div class="stepl">STEP A · 이 문장을 바로잡는 단서 카드는?</div><div class="cards">${D.cards.map(([L, id, nm, tx]) => `<button class="cardp" data-i="${i}" data-c="${L}" aria-pressed="${pk === L}" ${graded ? 'disabled' : ''}><small>${id}</small><b>${nm}</b>${tx}</button>`).join('')}</div>
+      <div class="stepl">STEP A · ${esc(f.ask || '이 문장을 바로잡는 단서 카드는?')}</div><div class="cards">${D.cards.map(([L, id, nm, tx]) => `<button class="cardp" data-i="${i}" data-c="${L}" aria-pressed="${pk === L}" ${graded ? 'disabled' : ''}><small>${id}</small><b>${nm}</b>${tx}</button>`).join('')}</div>
       <div class="stepl">STEP B · 증거 문장 완성하기</div><div class="sent">${esc(f.frame[0])} <input data-i="${i}" value="${esc(wd)}" aria-label="빈칸 ${i + 1}" ${graded ? 'disabled' : ''}> ${esc(f.frame[1])}</div>
       ${graded ? '' : `<div class="bank mini">${D.bank.map(w => `<button type="button" data-i="${i}" data-w="${w}" aria-pressed="${wd.trim().toLowerCase() === w}">${w}</button>`).join('')}</div>`}
-      ${graded ? `<div class="why">${okA ? '✓' : '✗'} 단서 카드: ${f.card.join(' 또는 ')} · ${okB ? '✓' : '✗'} 빈칸: <b>${f.ans[0]}</b><br>${f.why}</div>` : ''}</div>` }).join('');
+      ${graded ? `<div class="why">${okA ? '✓' : '✗'} 단서 카드: ${f.card.map(c => (D.cards.find(x => x[0] === c) || [])[2] || c).join(' 또는 ')} · ${okB ? '✓' : '✗'} 빈칸: <b>${f.ans[0]}</b><br>${f.why}</div>` : ''}</div>` }).join('');
     let lastInput = null;
     $('#fx').querySelectorAll('.cardp').forEach(b => b.onclick = () => { st.picks[b.dataset.i] = b.dataset.c; keep(); draw(false) });
     $('#fx').querySelectorAll('.sent input').forEach(inp => { inp.onfocus = () => lastInput = inp; inp.oninput = () => { st.words[inp.dataset.i] = inp.value; keep() } });
