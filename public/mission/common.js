@@ -35,7 +35,7 @@ window.M87 = {
     ['F', '5-1', '목격 진술서 W-1', '숨을 쉬기 힘들어하는 것을 보았다'],
   ],
   fix: [
-    { claim: 'The police said the student died of shock.', ask: '이 학생의 사망 원인을 ‘쇼크’가 아닌 다른 말로 적어 놓은 기록 카드는?', card: ['D'], frame: ['The autopsy findings suggest', '.'], ans: ['asphyxia'], why: '부검 결론(원본 기록 ①)은 “질식한 것으로 보임”이었어요. 경찰이 말한 쇼크가 아니라 asphyxia(질식)를 가리켜요.' },
+    { claim: 'The police said the student died of shock.', ask: '경찰은 사망 원인이 ‘쇼크’라고 발표했어요. 이 발표가 맞는지 가장 확실하게 판단할 수 있는 근거가 적힌 카드는?', card: ['D'], frame: ['The autopsy findings suggest', '.'], ans: ['asphyxia'], why: '사망 원인은 학생의 몸을 직접 검사한 결과로 판단해야 가장 확실해요. 부검 결론(원본 기록 ①)은 “질식한 것으로 보임”이었어요. 목격 진술(숨쉬기 힘들어함)은 같은 방향을 가리키는 정황이고, 쇼크·질식 개념 카드는 판단 기준일 뿐 이 학생에 대한 기록이 아니에요.' },
     { claim: 'The student was surprised and suddenly fell down.', ask: '누군가 학생의 몸에 힘을 가했다는 것을 보여 주는 카드는?', card: ['G'], frame: ['There were', 'on his neck and chest.'], ans: ['bruises'], why: '놀라서 한 번 쓰러졌다면 목과 가슴 여러 곳에 멍이 남을 이유가 없어요(원본 기록 ②). 경찰의 설명과 몸의 흔적이 맞지 않아요.' },
     { claim: 'Nobody explained why the floor of the room was wet.', ask: '바닥이 왜 젖어 있었는지 짐작하게 하는 관찰이 적힌 카드는?', card: ['C'], frame: ['The doctor heard', 'in the lungs.'], ans: ['water'], why: '처음 온 의사는 물로 흥건한 바닥을 보고, 폐에서 물소리를 들었어요(의사의 메모). 물이 공기의 길로 들어갔다는 증거예요.' },
     { claim: 'Newspapers in Seoul used only one word: “shock.”', ask: '신문들이 ‘쇼크’라는 말을 스스로 고른 것이 아님을 보여 주는 카드는?', card: ['E'], frame: ['A note told newspapers to', 'only “shock.”'], ans: ['use', 'write'], why: '신문사 벽의 보도 지시 쪽지가 ‘쇼크사’라고만 쓰게 했어요. 신문이 스스로 고른 말이 아니었어요.' },
